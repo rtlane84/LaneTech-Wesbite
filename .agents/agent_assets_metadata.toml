@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "XcRanGn1Rn4V8VoR-fBG5"
+uri = "file://artifacts/lanetech/public/hero-bg.png"
+type = "image"
+title = "WV mountains with tech overlays"
