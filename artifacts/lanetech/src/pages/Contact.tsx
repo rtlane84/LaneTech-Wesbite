@@ -1,5 +1,10 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
+import emailjs from "@emailjs/browser";
+
+const EMAILJS_SERVICE_ID = "service_ng78fuj";
+const EMAILJS_TEMPLATE_ID = "template_58s60iq";
+const EMAILJS_PUBLIC_KEY = "vQ487ua68jK1CDuQF";
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -11,6 +16,8 @@ export default function Contact() {
     details: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const validate = () => {
@@ -24,19 +31,42 @@ export default function Contact() {
     return e;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const errs = validate();
     if (Object.keys(errs).length > 0) {
       setErrors(errs);
       return;
     }
-    setSubmitted(true);
+
+    setSending(true);
+    setSendError("");
+
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: `${form.firstName} ${form.lastName}`,
+          from_email: form.email,
+          phone: form.phone,
+          service_needed: form.serviceNeeded,
+          message: form.details || "No additional details provided.",
+        },
+        EMAILJS_PUBLIC_KEY
+      );
+      setSubmitted(true);
+    } catch {
+      setSendError("Something went wrong sending your request. Please try again or call us directly.");
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleReset = () => {
     setForm({ firstName: "", lastName: "", email: "", phone: "", serviceNeeded: "", details: "" });
     setErrors({});
+    setSendError("");
     setSubmitted(false);
   };
 
@@ -146,7 +176,7 @@ export default function Contact() {
                   </label>
                   <input
                     className={inputClass("serviceNeeded")}
-                    placeholder="Describe the service you need..."
+                    placeholder="e.g. Home Wi-Fi, Business networking, Computer repair..."
                     value={form.serviceNeeded}
                     onChange={(e) => setForm({ ...form, serviceNeeded: e.target.value })}
                     data-testid="input-service-needed"
@@ -169,15 +199,20 @@ export default function Contact() {
                   />
                 </div>
 
+                {sendError && (
+                  <p className="text-red-400 text-sm">{sendError}</p>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full px-6 py-3 text-white font-semibold rounded-lg transition-colors text-sm"
+                  disabled={sending}
+                  className="w-full px-6 py-3 text-white font-semibold rounded-lg transition-colors text-sm disabled:opacity-60"
                   style={{ backgroundColor: "#3d6fd4" }}
-                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#2f5bb8")}
+                  onMouseEnter={(e) => !sending && (e.currentTarget.style.backgroundColor = "#2f5bb8")}
                   onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#3d6fd4")}
                   data-testid="button-submit"
                 >
-                  Request Service
+                  {sending ? "Sending..." : "Request Service"}
                 </button>
               </form>
             )}
