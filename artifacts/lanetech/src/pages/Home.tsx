@@ -47,9 +47,9 @@ export default function Home() {
               <Link href="/contact" data-testid="button-hero-request">
                 <button
                   className="px-7 py-3 text-white font-semibold rounded-lg transition-colors text-sm"
-                  style={{ backgroundColor: "#3d6fd4" }}
-                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#2f5bb8")}
-                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#3d6fd4")}
+                  style={{ backgroundColor: "#4169e1" }}
+                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#3358d4")}
+                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#4169e1")}
                 >
                   Request Service
                 </button>
@@ -95,7 +95,7 @@ export default function Home() {
               >
                 <h3
                   className="font-mono font-semibold text-base mb-3 leading-snug"
-                  style={{ color: "#3d6fd4" }}
+                  style={{ color: "#4169e1" }}
                 >
                   {service.title}
                 </h3>
@@ -119,9 +119,9 @@ export default function Home() {
             <Link href="/contact">
               <button
                 className="px-7 py-3 text-white font-semibold rounded-lg transition-colors text-sm"
-                style={{ backgroundColor: "#3d6fd4" }}
-                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#2f5bb8")}
-                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#3d6fd4")}
+                style={{ backgroundColor: "#4169e1" }}
+                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#3358d4")}
+                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#4169e1")}
                 data-testid="button-cta-request"
               >
                 Request Service

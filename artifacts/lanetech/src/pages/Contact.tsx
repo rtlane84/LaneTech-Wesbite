@@ -95,7 +95,7 @@ export default function Contact() {
 
             {submitted ? (
               <div className="bg-card border border-white/10 rounded-xl p-10 text-center">
-                <div className="font-semibold text-lg mb-2" style={{ color: "#3d6fd4" }}>
+                <div className="font-semibold text-lg mb-2" style={{ color: "#4169e1" }}>
                   Request Submitted!
                 </div>
                 <p className="text-white/50 text-sm mb-6">
@@ -104,7 +104,7 @@ export default function Contact() {
                 <button
                   onClick={handleReset}
                   className="text-sm hover:underline"
-                  style={{ color: "#3d6fd4" }}
+                  style={{ color: "#4169e1" }}
                 >
                   Submit another request
                 </button>
@@ -207,9 +207,9 @@ export default function Contact() {
                   type="submit"
                   disabled={sending}
                   className="w-full px-6 py-3 text-white font-semibold rounded-lg transition-colors text-sm disabled:opacity-60"
-                  style={{ backgroundColor: "#3d6fd4" }}
-                  onMouseEnter={(e) => !sending && (e.currentTarget.style.backgroundColor = "#2f5bb8")}
-                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#3d6fd4")}
+                  style={{ backgroundColor: "#4169e1" }}
+                  onMouseEnter={(e) => !sending && (e.currentTarget.style.backgroundColor = "#3358d4")}
+                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#4169e1")}
                   data-testid="button-submit"
                 >
                   {sending ? "Sending..." : "Request Service"}
