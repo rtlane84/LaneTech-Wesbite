@@ -7,13 +7,22 @@ export default function Home() {
     <div className="flex flex-col w-full">
       {/* HERO */}
       <section className="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
-        <div
-          className="absolute inset-0 z-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 80% 50% at 50% -10%, hsl(222,60%,18%) 0%, hsl(228,45%,7%) 65%)",
-          }}
-        />
+        {/* Background photo */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/hero-bg.jpg"
+            alt=""
+            className="w-full h-full object-cover object-center"
+          />
+          {/* Dark navy overlay — keeps text readable, blends WV photo into brand color */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to bottom, rgba(8,10,26,0.72) 0%, rgba(8,10,26,0.55) 50%, rgba(8,10,26,0.82) 100%)",
+            }}
+          />
+        </div>
 
         <div className="relative z-10 max-w-3xl mx-auto px-4 md:px-6 py-20 text-center">
           <motion.div

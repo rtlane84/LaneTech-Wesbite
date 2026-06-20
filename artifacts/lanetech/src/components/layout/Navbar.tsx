@@ -19,11 +19,37 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-[hsl(228,45%,7%)] border-b border-white/10">
       <div className="max-w-6xl mx-auto px-4 md:px-6 flex items-center justify-between h-16">
         <Link href="/" className="flex items-center gap-3 group" data-testid="link-logo">
-          <img
-            src="/logo.png"
-            alt="LaneTech logo"
-            className="h-9 w-auto"
-          />
+          <div className="relative h-11 w-11 flex-shrink-0">
+            {/* White mountain shapes behind the cloud logo */}
+            <svg
+              className="absolute inset-0 w-full h-full"
+              viewBox="0 0 100 100"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              {/* Left mountain */}
+              <polyline
+                points="2,95 26,52 50,95"
+                stroke="white" strokeWidth="5" strokeLinejoin="miter" fill="none" opacity="0.9"
+              />
+              {/* Right mountain */}
+              <polyline
+                points="50,95 74,52 98,95"
+                stroke="white" strokeWidth="5" strokeLinejoin="miter" fill="none" opacity="0.9"
+              />
+              {/* Center tall mountain */}
+              <polyline
+                points="18,98 50,28 82,98"
+                stroke="white" strokeWidth="6" strokeLinejoin="miter" fill="none"
+              />
+            </svg>
+            {/* Cloud + arrows on top (background removed) */}
+            <img
+              src="/logo.png"
+              alt="LaneTech logo"
+              className="relative z-10 h-11 w-11 object-contain"
+            />
+          </div>
           <span className="font-display font-bold text-xl tracking-tight text-white">
             LANE<span style={{ color: "#3d6fd4" }}>TECH</span>
           </span>

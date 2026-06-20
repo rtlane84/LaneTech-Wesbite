@@ -6,3 +6,9 @@ id = "XcRanGn1Rn4V8VoR-fBG5"
 uri = "file://artifacts/lanetech/public/hero-bg.png"
 type = "image"
 title = "WV mountains with tech overlays"
+
+[[generated]]
+id = "drnqy4vHwm8o60V5uSbLM"
+uri = "file://attached_assets/generated_images/aerial_cinematic_photograph_of_d747.png"
+type = "image"
+title = "generated_image"
