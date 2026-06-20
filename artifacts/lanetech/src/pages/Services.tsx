@@ -1,95 +1,98 @@
-import React from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { SERVICES } from "@/lib/constants";
-import * as Icons from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { WIRELESS_SERVICES } from "@/lib/constants";
 
 export default function Services() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-  };
-
   return (
-    <div className="pt-24 pb-16 flex flex-col w-full min-h-screen">
-      {/* Page Header */}
-      <section className="bg-slate-50 py-16 md:py-24 border-b">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-6xl font-display font-extrabold text-foreground mb-6">
-              Our <span className="text-primary">Services</span>
-            </h1>
-            <p className="text-xl text-muted-foreground leading-relaxed">
-              Comprehensive technology solutions tailored for the unique challenges of rural West Virginia. From homes and farms to local government and commercial operations.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Services List */}
-      <section className="py-16 md:py-24">
-        <div className="container mx-auto px-4 md:px-6">
-          <motion.div 
-            initial="hidden"
-            animate="visible"
-            variants={containerVariants}
-            className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12"
+    <div className="pt-16 flex flex-col w-full min-h-screen">
+      {/* Home & Business Technology Services */}
+      <section className="py-16 px-4 md:px-6 border-b border-white/10">
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
           >
-            {SERVICES.map((service) => {
-              const Icon = Icons[service.icon as keyof typeof Icons] as React.ElementType;
-              return (
-                <motion.div 
-                  key={service.id} 
-                  variants={itemVariants}
-                  className="bg-white rounded-3xl p-8 md:p-10 border shadow-sm hover:shadow-xl transition-shadow duration-300"
-                >
-                  <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-8">
-                    <Icon className="w-8 h-8 text-primary" />
-                  </div>
-                  <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-4">
-                    {service.title}
-                  </h2>
-                  <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-                    {service.content}
-                  </p>
-                  
-                  <div className="flex items-center gap-4 pt-6 border-t">
-                    <Link href={`/contact?service=${service.id}`}>
-                      <Button className="rounded-full font-bold">
-                        Request this Service
-                      </Button>
-                    </Link>
-                  </div>
-                </motion.div>
-              );
-            })}
+            <h1 className="text-2xl md:text-3xl font-display font-bold text-white mb-2">
+              Home & Business Technology Services
+            </h1>
+            <p className="text-white/50 text-sm md:text-base mb-8">
+              Hands-on technology support for homes and small businesses across rural West Virginia.
+            </p>
+
+            <div className="bg-card border border-card-border rounded-xl p-6 max-w-2xl">
+              <h3 className="font-mono text-blue-400 font-semibold text-base mb-3">
+                What's Included
+              </h3>
+              <p className="text-white/60 text-sm leading-relaxed">
+                Computer troubleshooting, new computer setup, upgrades, remote support,
+                technology consulting, process automation, and general technology support.
+              </p>
+            </div>
           </motion.div>
         </div>
       </section>
 
-      {/* CTA Bottom */}
-      <section className="mt-auto py-20 bg-slate-900 text-center">
-        <div className="container mx-auto px-4 md:px-6 max-w-3xl">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-6">
-            Don't see exactly what you need?
-          </h2>
-          <p className="text-slate-300 text-lg mb-10">
-            We handle a wide variety of custom technology deployments. Give us a call or send a message to discuss your specific situation.
-          </p>
-          <Link href="/contact">
-            <Button size="lg" className="rounded-full font-bold text-lg px-8 bg-accent hover:bg-accent/90 text-slate-900">
-              Contact Us Today
-            </Button>
-          </Link>
+      {/* Wireless Networking Solutions */}
+      <section className="py-16 px-4 md:px-6">
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="mb-10"
+          >
+            <h2 className="text-2xl md:text-3xl font-display font-bold text-white mb-2">
+              Wireless Networking Solutions
+            </h2>
+            <p className="text-white/50 text-sm md:text-base">
+              Wi-Fi and network support for homes, businesses, and rural properties.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {WIRELESS_SERVICES.map((service, i) => (
+              <motion.div
+                key={service.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.15 + i * 0.07 }}
+                className="bg-card border border-card-border rounded-xl p-6 hover:border-blue-500/30 transition-colors"
+                data-testid={`card-wireless-${service.id}`}
+              >
+                <h3 className="font-mono text-blue-400 font-semibold text-base mb-3 leading-snug">
+                  {service.title}
+                </h3>
+                <p className="text-white/60 text-sm leading-relaxed">{service.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-16 px-4 md:px-6 mt-auto">
+        <div className="max-w-6xl mx-auto">
+          <div className="bg-card border border-card-border rounded-2xl px-8 py-10 text-center">
+            <h2 className="text-xl md:text-2xl font-display font-bold text-white mb-2">
+              Need Help With Technology?
+            </h2>
+            <p className="text-white/50 text-sm mb-6">
+              Submit a service request and LaneTech will reach out to discuss your issue.
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center gap-3">
+              <Link href="/contact">
+                <button className="px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-lg transition-colors text-sm" data-testid="button-services-cta">
+                  Request Service
+                </button>
+              </Link>
+              <Link href="/">
+                <button className="px-6 py-3 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold rounded-lg transition-colors text-sm">
+                  View Services
+                </button>
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </div>

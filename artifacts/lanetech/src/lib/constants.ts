@@ -1,44 +1,77 @@
-export const SERVICES = [
+export const MAIN_SERVICES = [
   {
-    id: "network",
-    title: "Network & Internet Solutions",
-    shortDesc: "Fiber, wireless, and broadband deployments designed specifically to reach rural properties.",
-    icon: "Wifi",
-    content: "We understand that connectivity is the lifeblood of modern business and family life. We specialize in bringing reliable, high-speed network solutions to hard-to-reach areas of West Virginia using point-to-point wireless, rural fiber routing, and robust mesh setups."
+    id: "home-business",
+    title: "Home & Business Technology Services",
+    description:
+      "Computer troubleshooting, new computer setup, upgrades, remote support, technology consulting, process automation, and general technology support.",
   },
   {
-    id: "it-support",
-    title: "IT Support & Managed Services",
-    shortDesc: "On-site and remote technical support for small businesses, local government, and farms.",
-    icon: "MonitorSpeaker",
-    content: "When things break, you need someone who will actually show up. We provide comprehensive IT management, from setting up workstations and servers to 24/7 remote monitoring to ensure your operations never miss a beat."
+    id: "wireless",
+    title: "Wireless Networking Solutions",
+    description:
+      "Home Wi-Fi, business Wi-Fi, farm Wi-Fi, campground Wi-Fi, cabin Wi-Fi, wireless bridges, multi-building connectivity, and network troubleshooting.",
   },
   {
-    id: "security",
-    title: "Security Systems",
-    shortDesc: "Commercial and residential cameras, alarms, and smart security monitoring.",
-    icon: "ShieldCheck",
-    content: "Protect your property, equipment, and livestock. We install high-definition security camera systems, motion alerts, and access control that you can monitor from your smartphone, no matter how remote your location."
+    id: "why-lanetech",
+    title: "Why LaneTech?",
+    description:
+      "B.S. in Electronic Engineering with experience supporting both defense and commercial communications systems, including RF engineering, cellular network design, wireless networking, and software development. LaneTech brings enterprise-level technical expertise to homes, small businesses, farms, campgrounds, and cabins across rural West Virginia.",
+  },
+];
+
+export const WIRELESS_SERVICES = [
+  {
+    id: "home-wifi",
+    title: "Home Wi-Fi",
+    description:
+      "Improve coverage, reduce dead zones, and get better performance from your home wireless network.",
   },
   {
-    id: "automation",
-    title: "Smart Home & Business Automation",
-    shortDesc: "Intelligent devices, lighting, and environmental controls.",
-    icon: "Home",
-    content: "Automate your environment for efficiency and comfort. From smart thermostats in your home to automated environmental controls for agricultural outbuildings, we connect the physical world to the digital one."
+    id: "business-wifi",
+    title: "Business Wi-Fi",
+    description:
+      "Reliable wireless networking for offices, shops, and small businesses that need stable connectivity.",
   },
   {
-    id: "web-dev",
-    title: "Web Design & Development",
-    shortDesc: "Professional, modern websites for local Appalachian businesses.",
-    icon: "Globe",
-    content: "Your digital storefront matters. We build beautiful, fast, and mobile-friendly websites that help local businesses reach beyond the county line, complete with e-commerce, booking systems, and local SEO."
+    id: "farm-wifi",
+    title: "Farm Wi-Fi",
+    description:
+      "Connectivity planning for barns, garages, workshops, outbuildings, and other rural property needs.",
   },
   {
-    id: "communications",
-    title: "Phone & Communications",
-    shortDesc: "VoIP and modern business phone systems that work reliably.",
-    icon: "PhoneCall",
-    content: "Upgrade your legacy landlines to modern VoIP systems. Get enterprise-grade features like auto-attendants, call routing, and voicemail-to-email at a fraction of the cost of traditional phone companies."
-  }
+    id: "campground-wifi",
+    title: "Campground Wi-Fi",
+    description:
+      "Coverage planning and troubleshooting for campgrounds and guest areas where standard routers are not enough.",
+  },
+  {
+    id: "cabin-wifi",
+    title: "Cabin Wi-Fi",
+    description:
+      "Wi-Fi and connectivity help for cabins, rentals, and properties spread across hills, trees, and distance.",
+  },
+  {
+    id: "wireless-bridges",
+    title: "Wireless Bridges",
+    description:
+      "Connect buildings without trenching cable using point-to-point wireless links where appropriate.",
+  },
+  {
+    id: "network-troubleshooting",
+    title: "Network Troubleshooting",
+    description:
+      "Diagnose slow speeds, unreliable connections, router issues, outages, and other network problems.",
+  },
+];
+
+export const SERVICE_OPTIONS = [
+  "Home & Business Technology Services",
+  "Home Wi-Fi",
+  "Business Wi-Fi",
+  "Farm Wi-Fi",
+  "Campground Wi-Fi",
+  "Cabin Wi-Fi",
+  "Wireless Bridges",
+  "Network Troubleshooting",
+  "Other",
 ];
