@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { SERVICE_OPTIONS } from "@/lib/constants";
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -21,7 +20,7 @@ export default function Contact() {
     if (!form.email.trim()) e.email = "Required";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = "Invalid email";
     if (!form.phone.trim()) e.phone = "Required";
-    if (!form.serviceNeeded) e.serviceNeeded = "Required";
+    if (!form.serviceNeeded.trim()) e.serviceNeeded = "Required";
     return e;
   };
 
@@ -42,8 +41,10 @@ export default function Contact() {
   };
 
   const inputClass = (name: string) =>
-    `w-full px-4 py-3 text-sm bg-card border rounded-lg text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors ${
-      errors[name] ? "border-red-500/70" : "border-white/10"
+    `w-full px-4 py-3 text-sm bg-[hsl(228,42%,9%)] border rounded-lg text-white placeholder-white/30 focus:outline-none focus:ring-2 transition-colors ${
+      errors[name]
+        ? "border-red-500/70 focus:ring-red-500/30"
+        : "border-white/10 focus:ring-white/10"
     }`;
 
   return (
@@ -63,14 +64,17 @@ export default function Contact() {
             </p>
 
             {submitted ? (
-              <div className="bg-card border border-card-border rounded-xl p-10 text-center">
-                <div className="text-green-400 font-semibold text-lg mb-2">Request Submitted!</div>
+              <div className="bg-card border border-white/10 rounded-xl p-10 text-center">
+                <div className="font-semibold text-lg mb-2" style={{ color: "#3d6fd4" }}>
+                  Request Submitted!
+                </div>
                 <p className="text-white/50 text-sm mb-6">
                   We'll be in touch shortly to discuss your technology needs.
                 </p>
                 <button
                   onClick={handleReset}
-                  className="text-sm text-blue-400 hover:underline"
+                  className="text-sm hover:underline"
+                  style={{ color: "#3d6fd4" }}
                 >
                   Submit another request
                 </button>
@@ -78,7 +82,7 @@ export default function Contact() {
             ) : (
               <form
                 onSubmit={handleSubmit}
-                className="bg-card border border-card-border rounded-xl p-8 space-y-5"
+                className="bg-card border border-white/10 rounded-xl p-8 space-y-5"
                 data-testid="form-contact"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -140,19 +144,13 @@ export default function Contact() {
                   <label className="block text-xs font-medium text-white/60 mb-2">
                     Service Needed
                   </label>
-                  <select
-                    className={`${inputClass("serviceNeeded")} appearance-none`}
+                  <input
+                    className={inputClass("serviceNeeded")}
+                    placeholder="Describe the service you need..."
                     value={form.serviceNeeded}
                     onChange={(e) => setForm({ ...form, serviceNeeded: e.target.value })}
-                    data-testid="select-service"
-                  >
-                    <option value="">Select a service...</option>
-                    {SERVICE_OPTIONS.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
+                    data-testid="input-service-needed"
+                  />
                   {errors.serviceNeeded && (
                     <p className="text-red-400 text-xs mt-1">{errors.serviceNeeded}</p>
                   )}
@@ -164,7 +162,7 @@ export default function Contact() {
                   </label>
                   <textarea
                     rows={4}
-                    className="w-full px-4 py-3 text-sm bg-card border border-white/10 rounded-lg text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors resize-none"
+                    className="w-full px-4 py-3 text-sm bg-[hsl(228,42%,9%)] border border-white/10 rounded-lg text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-white/10 transition-colors resize-none"
                     value={form.details}
                     onChange={(e) => setForm({ ...form, details: e.target.value })}
                     data-testid="textarea-details"
@@ -173,7 +171,10 @@ export default function Contact() {
 
                 <button
                   type="submit"
-                  className="w-full px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-lg transition-colors text-sm"
+                  className="w-full px-6 py-3 text-white font-semibold rounded-lg transition-colors text-sm"
+                  style={{ backgroundColor: "#3d6fd4" }}
+                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#2f5bb8")}
+                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#3d6fd4")}
                   data-testid="button-submit"
                 >
                   Request Service

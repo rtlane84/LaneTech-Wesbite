@@ -3,18 +3,6 @@ import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
 import { FaFacebook } from "react-icons/fa";
 
-function LaneTechLogo() {
-  return (
-    <svg width="40" height="36" viewBox="0 0 40 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M20 2L6 26H34L20 2Z" fill="white" opacity="0.15" />
-      <path d="M6 26L20 6L34 26" stroke="white" strokeWidth="2.5" strokeLinejoin="round" fill="none" />
-      <path d="M1 32L12 16L20 26L28 16L39 32" stroke="white" strokeWidth="2.5" strokeLinejoin="round" fill="none" opacity="0.6" />
-      <path d="M14 10 Q20 4 26 10" stroke="#3b82f6" strokeWidth="2" fill="none" strokeLinecap="round" />
-      <path d="M11 13 Q20 1 29 13" stroke="#3b82f6" strokeWidth="2" fill="none" strokeLinecap="round" opacity="0.7" />
-    </svg>
-  );
-}
-
 export default function Navbar() {
   const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -31,9 +19,13 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-[hsl(228,45%,7%)] border-b border-white/10">
       <div className="max-w-6xl mx-auto px-4 md:px-6 flex items-center justify-between h-16">
         <Link href="/" className="flex items-center gap-3 group" data-testid="link-logo">
-          <LaneTechLogo />
+          <img
+            src="/logo.png"
+            alt="LaneTech logo"
+            className="h-9 w-auto"
+          />
           <span className="font-display font-bold text-xl tracking-tight text-white">
-            LANE<span className="text-blue-400">TECH</span>
+            LANE<span style={{ color: "#3d6fd4" }}>TECH</span>
           </span>
         </Link>
 
@@ -62,7 +54,7 @@ export default function Navbar() {
             href="#"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-white/60 hover:text-blue-400 transition-colors p-2"
+            className="text-white/60 hover:text-white transition-colors p-2"
             aria-label="Follow us on Facebook"
             data-testid="link-facebook"
           >
@@ -70,7 +62,12 @@ export default function Navbar() {
           </a>
 
           <Link href="/contact" data-testid="button-request-service-nav">
-            <button className="ml-2 px-5 py-2 bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold rounded-full transition-colors">
+            <button
+              className="ml-2 px-5 py-2 text-white text-sm font-semibold rounded-full transition-colors"
+              style={{ backgroundColor: "#3d6fd4" }}
+              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#2f5bb8")}
+              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#3d6fd4")}
+            >
               Request Service
             </button>
           </Link>
@@ -103,20 +100,23 @@ export default function Navbar() {
               </Link>
             );
           })}
-          <div className="flex items-center justify-between px-6 py-4">
+          <div className="flex items-center px-6 py-4 border-b border-white/5">
             <a
               href="#"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 text-white/60 hover:text-blue-400 font-medium text-sm"
+              className="flex items-center gap-2 text-white/60 hover:text-white font-medium text-sm"
             >
               <FaFacebook className="w-5 h-5" />
               <span>Facebook</span>
             </a>
           </div>
-          <div className="px-6 pb-4">
+          <div className="px-6 py-4">
             <Link href="/contact" onClick={closeMenu}>
-              <button className="w-full px-5 py-3 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-full transition-colors">
+              <button
+                className="w-full px-5 py-3 text-white font-semibold rounded-full transition-colors"
+                style={{ backgroundColor: "#3d6fd4" }}
+              >
                 Request Service
               </button>
             </Link>
